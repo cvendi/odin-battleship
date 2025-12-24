@@ -33,3 +33,23 @@ test("ship placed vertically", () => {
     [4, 5],
   ]);
 });
+
+test("receiveAttack on empty square records miss", () => {
+  const gameboard = new Gameboard();
+  const ship = new Ship(3);
+
+  gameboard.placeShip(ship, [2, 5], "horizontal");
+  gameboard.receiveAttack([0, 0]);
+
+  expect(gameboard.missedAttacks).toContainEqual([0, 0]);
+});
+
+test("receiveAttack on occupied square records hit", () => {
+  const gameboard = new Gameboard();
+  const ship = new Ship(3);
+
+  gameboard.placeShip(ship, [0, 0], "horizontal");
+  gameboard.receiveAttack([0, 0]);
+
+  expect(gameboard.missedAttacks).not.toContainEqual([0, 0]);
+});
