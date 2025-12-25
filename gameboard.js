@@ -2,6 +2,7 @@ export default class Gameboard {
   constructor() {
     this.ships = [];
     this.missedAttacks = [];
+    this.attackedCoordinates = [];
   }
 
   placeShip(ship, startCoord, orientation) {
@@ -37,6 +38,9 @@ export default class Gameboard {
       }
       if (hit) break;
     }
+
+    this.attackedCoordinates.push([row, col]);
+
     if (!hit) {
       this.missedAttacks.push([row, col]);
     }
