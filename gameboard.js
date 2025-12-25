@@ -17,7 +17,7 @@ export default class Gameboard {
         coords.push([startCoord[0], startCoord[1] + i]);
       }
     }
-    this.ships.push({ ship, coordinates: coords });
+    this.ships.push({ ship: ship, coordinates: coords });
   }
 
   receiveAttack([row, col]) {
