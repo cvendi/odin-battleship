@@ -52,4 +52,34 @@ test("receiveAttack on occupied square records hit", () => {
   gameboard.receiveAttack([0, 0]);
 
   expect(gameboard.missedAttacks).not.toContainEqual([0, 0]);
+  expect(ship.hits).toBe(1);
+});
+
+test("all ships on board are sunk", () => {
+  const gameboard = new Gameboard();
+  const ship = new Ship(3);
+  const ship2 = new Ship(3);
+
+  gameboard.placeShip(ship, [0, 0], "horizontal");
+  gameboard.placeShip(ship2, [2, 5], "vertical");
+  for (let i = 0; i <= 3; i++) {
+    ship.hit();
+    ship2.hit();
+  }
+
+  expect(gameboard.allShipsAreSunk()).toBe(true);
+});
+
+test("one ship is sunk while one remains", () => {
+  const gameboard = new Gameboard();
+  const ship = new Ship(3);
+  const ship2 = new Ship(3);
+
+  gameboard.placeShip(ship, [0, 0], "horizontal");
+  gameboard.placeShip(ship2, [2, 5], "vertical");
+  for (let i = 0; i <= 3; i++) {
+    ship.hit();
+  }
+
+  expect(gameboard.allShipsAreSunk()).toBe(false);
 });

@@ -26,26 +26,23 @@ export default class Gameboard {
     // if no, add to missedAttacks
 
     if (this.ships.length === 0) {
-      console.log(`No ships on board`);
       return 0;
     } else {
       this.ships.some((obj) => {
-        console.log(`Checking object: ${obj}`);
-
         return obj.coordinates.some((coordArray) => {
           if (coordArray.includes(row || col)) {
-            console.log(`Hit detected`);
             obj.ship.hit();
-            console.log(`Ship ${obj.ship} has ${obj.ship.hits} hits`);
             return true;
           } else {
-            console.log(`Hit missed`);
             this.missedAttacks.push([row, col]);
             return true;
           }
         });
       });
-      console.log(this.missedAttacks);
     }
+  }
+
+  allShipsAreSunk() {
+    return this.ships.every((shipObj) => shipObj.ship.isSunk());
   }
 }
