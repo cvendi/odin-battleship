@@ -1,6 +1,6 @@
+import Player from "./player.js";
 import Gameboard from "./gameboard.js";
 import Ship from "./ship.js";
-import Player from "./player.js";
 
 const humanGameboard = new Gameboard();
 const computerGameboard = new Gameboard();

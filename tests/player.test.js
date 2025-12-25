@@ -1,6 +1,6 @@
-import Player from "../player";
-import Gameboard from "../gameboard";
-import Ship from "../ship";
+import Player from "../src/player";
+import Gameboard from "../src/gameboard";
+import Ship from "../src/ship";
 
 test("player is human", () => {
   const player = new Player("Cody", (human = true));

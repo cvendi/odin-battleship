@@ -1,4 +1,4 @@
-import Ship from "../ship.js";
+import Ship from "../src/ship.js";
 
 test("has length of 3", () => {
   const ship = new Ship(3);
