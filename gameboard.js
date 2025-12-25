@@ -25,20 +25,20 @@ export default class Gameboard {
     // if yes, call ship.hit()
     // if no, add to missedAttacks
 
-    if (this.ships.length === 0) {
-      return 0;
-    } else {
-      this.ships.some((obj) => {
-        return obj.coordinates.some((coordArray) => {
-          if (coordArray.includes(row || col)) {
-            obj.ship.hit();
-            return true;
-          } else {
-            this.missedAttacks.push([row, col]);
-            return true;
-          }
-        });
-      });
+    let hit = false;
+
+    for (const shipObj of this.ships) {
+      for (const coord of shipObj.coordinates) {
+        if (coord[0] === row && coord[1] === col) {
+          shipObj.ship.hit();
+          hit = true;
+          break;
+        }
+      }
+      if (hit) break;
+    }
+    if (!hit) {
+      this.missedAttacks.push([row, col]);
     }
   }
 
