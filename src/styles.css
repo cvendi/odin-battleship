@@ -1,0 +1,80 @@
+:root {
+  --dark-bg: #1a1b26;
+  --font-color: #6183bb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: system-ui, sans-serif;
+  background-color: var(--dark-bg);
+  color: var(--font-color);
+  height: 100%;
+  margin: 0;
+}
+
+#main-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+#player-header {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 10%;
+  text-align: center;
+  font-size: 48px;
+  color: white;
+}
+
+#computer-header {
+  grid-column: 2;
+  grid-row: 1;
+  padding-top: 10%;
+  text-align: center;
+  font-size: 48px;
+  color: white;
+}
+
+#player-board {
+  grid-column: 1;
+  grid-row: 2;
+  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(10, 30px);
+  grid-template-rows: repeat(10, 30px);
+  gap: 2px;
+}
+
+#computer-board {
+  grid-column: 2;
+  grid-row: 2;
+  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(10, 30px);
+  grid-template-rows: repeat(10, 30px);
+  gap: 2px;
+}
+
+.grid-cell {
+  width: 30px;
+  height: 30px;
+  background-color: #48588f;
+  border: 1px solid #000000;
+}
+
+.ship {
+  background-color: gray;
+}
+
+.hit {
+  background-color: red;
+}
+
+.miss {
+  background-color: lightblue;
+}

@@ -3,9 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
     <title>Odin Battleship</title>
   </head>
   <body>
-    <script src="game.js"></script>
+    <div id="main-container">
+      <div id="player-header">You</div>
+      <div id="computer-header">Computer</div>
+      <div id="player-board"></div>
+      <div id="computer-board"></div>
+    </div>
+    <script type="module" src="game.js"></script>
   </body>
 </html>

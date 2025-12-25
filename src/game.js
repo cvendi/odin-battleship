@@ -16,19 +16,23 @@ class Game {
 
     let playerSmallShip = new Ship(2);
     let playerMedShip = new Ship(3);
+    let playerMedShip2 = new Ship(3);
     let playerLargeShip = new Ship(4);
 
     let computerSmallShip = new Ship(2);
     let computerMedShip = new Ship(3);
+    let computerMedShip2 = new Ship(3);
     let computerLargeShip = new Ship(4);
 
     this.humanGameboard.placeShip(playerSmallShip, [0, 0], "horizontal");
     this.humanGameboard.placeShip(playerMedShip, [2, 0], "horizontal");
+    this.humanGameboard.placeShip(playerMedShip2, [4, 8], "vertical");
     this.humanGameboard.placeShip(playerLargeShip, [5, 5], "vertical");
 
     this.computerGameboard.placeShip(computerSmallShip, [0, 4], "horizontal");
-    this.computerGameboard.placeShip(computerMedShip, [7, 0], "horizontal");
-    this.computerGameboard.placeShip(computerLargeShip, [4, 2], "vertical");
+    this.computerGameboard.placeShip(computerMedShip, [3, 0], "horizontal");
+    this.computerGameboard.placeShip(computerMedShip2, [8, 3], "horizontal");
+    this.computerGameboard.placeShip(computerLargeShip, [4, 7], "vertical");
   }
 
   start() {
